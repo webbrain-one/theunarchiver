@@ -88,7 +88,7 @@ void UniversalDetectorHandleData(void *detectorptr,const char *data,int length)
 {
 	wrappedUniversalDetector *detector=(wrappedUniversalDetector *)detectorptr;
 	if(detector->done()) return;
-	detector->HandleData(data,length);
+	detector->HandleData(data, length < 0 ? 0 : (PRUint32)length);
 }
 
 void UniversalDetectorReset(void *detectorptr)
